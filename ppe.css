@@ -1,0 +1,44 @@
+    body {
+ margin: 0;
+  padding: 0;
+  background-image: url('image.png'); /* coloque o caminho da sua imagem aqui */
+  background-size: cover; /* faz a imagem cobrir a tela inteira */
+  background-position: center; /* centraliza a imagem */
+  background-repeat: no-repeat; /* evita repetição da imagem */
+  height: 100vh; /* altura da tela */
+  width: 100vw; /* largura da tela */
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 80%;
+    }
+
+    th, td {
+      border: 2px solid white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #0b0c3a;
+      font-size: 25px;
+      color: white;
+    }
+
+    td {
+      background-color: #162447;
+      font-size: 20px;
+      color: white;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+   

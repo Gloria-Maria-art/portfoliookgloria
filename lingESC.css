@@ -1,0 +1,67 @@
+  body {
+      margin: 0;
+      padding: 0;
+      background-color: #071827;
+      color: white;
+      font-family: 'Gareon';
+      position: relative;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .fixed-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 150px;
+      z-index: 10;
+    }
+
+    .fixed-bottom {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      z-index: 10;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 100px 50px;
+      justify-items: center;
+    }
+
+    .eixo {
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+    }
+
+    .eixo img {
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: white;
+    }
+
+    p {
+      font-size: 23px;
+      line-height: 1.6;
+    }
+    .zoom:hover {
+  transform: scale(2.1);
+  transition: transform 0.3s ease;
+}
+h1{
+    text-align: center;
+    font-size: 50px;
+    font-family: 'Gareon';
+}

@@ -1,0 +1,290 @@
+/* Fundo padrão preto */
+body {
+  margin: 0;
+  font-family: 'Gareon';
+  background-color: #0e1b31;
+  color: white;
+  scroll-behavior: smooth;
+
+}
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Cores de fundo diferentes para você VER a rolagem */
+#id-pessoal { background-color: #252525; }
+#objetivos { background-color: #1e1e1e; }
+#proj-vida { background-color: #252525; }
+#hist-vida { background-color: #1e1e1e; }
+#ppe { background-color: #252525; }
+/* 1. Estilos da Barra de Navegação */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Espaça os itens (logos e menu) */
+    align-items: center;
+    background-color: #000314; /* Cor de fundo da barra */
+    padding: 1px 2px;
+    width: 100%;
+    height: 70px;
+}
+
+.navbar img {
+    height: 100px; /* Ajuste a altura dos logos */
+    display: fixed;
+}
+
+.navbar nav ul {
+    list-style: none; /* Remove bolinhas da lista */
+    display: flex; /* Coloca os itens do menu em linha */
+}
+
+.navbar nav li {
+    margin: 0 30px; /* Espaçamento entre os itens do menu */
+}
+
+.navbar nav a {
+    text-decoration: none; 
+    color: #f0f0f0;
+    font-size: 17px;
+    font-weight: bold;
+    text-transform: uppercase;
+    
+    position: relative; /* Adicionado */
+    padding-bottom: 5px; /* Adicionado para dar espaço ao sublinhado */
+    transition: color 0.3s ease; /* Adicionado */
+}
+
+.navbar nav a::after {
+    content: ''; 
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 0%; /* Inicia invisível */
+    height: 2px; 
+    background-color: white; 
+    transition: width 0.3s ease-out; /* Anima a largura */
+}
+
+.navbar nav a:hover::after {
+    width: 100%; /* No hover, o sublinhado aparece */
+}
+
+/* Estilo do item "HOME" que está ativo */
+.navbar nav a.active {
+    color: #ffffff; 
+}
+
+/* O item ativo sempre terá o sublinhado */
+.navbar nav a.active::after {
+    width: 100%;
+}
+/* 2. Estilos da Seção Principal (Hero) */
+.hero-section {
+    /* Imagem de fundo principal (Noiva Cadáver) */
+    background-image: url('img/5.jpg'); /* Substitua pela sua imagem */
+    background-size: cover; /* Faz a imagem cobrir toda a seção */
+    background-position: center; /* Centraliza a imagem */
+    
+    /* Define uma altura para a seção */
+    height: 600px; /* Ajuste conforme necessário */
+    
+    /* Centraliza o conteúdo (o título) vertical e horizontalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Adiciona uma sobreposição escura para legibilidade (opcional, mas bom) */
+    position: relative;
+    background-blend-mode: multiply;
+    background-color: rgba(0, 0, 0, 0.3); 
+}
+
+.hero-content {
+    text-align: center; /* Centraliza o texto e as linhas */
+}
+
+.hero-content h1 {
+    /* Usando a fonte cursiva importada do Google Fonts */
+    font-family: 'Great Vibes', cursive;
+    font-size: 6rem; /* Tamanho grande para o título (ajuste) */
+    color: white;
+    font-weight: 400; /* Fontes cursivas geralmente não precisam de negrito */
+    margin: 20px 0; /* Espaçamento entre o título e as linhas */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra para destacar */
+}
+
+/* Estilo das linhas horizontais */
+.hero-content .line {
+    width: 400px; /* Largura da linha (ajuste) */
+    height: 2px;
+    background-color: white;
+    margin: 0 auto; /* Centraliza a linha */
+}
+  .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 120px;
+      padding: 20px;
+      background-color: #01081b;
+      scroll-behavior: smooth;
+    
+    }
+
+    .profile-img {
+      width: 300px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 0 15px #8ab7df;
+        animation: pulse 2s infinite ease-in-out;
+    }
+
+    .info-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+
+    .title {
+      font-size: 90px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-family: 'Great Vibes', cursive;;
+    }
+
+    .info-box {
+      background-color: #8ab7df;
+      color: #020c28;
+      padding: 15px 25px;
+      border-radius: 10px;
+      margin: 10px 0;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      font-size: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+    .title-role {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: 'Gareon';
+  color: white;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+  h2 {
+        text-align: center;
+      margin-top: 40px;
+      font-size: 90px;
+      font-weight: bold;
+      font-family: 'Great Vibes', cursive;;
+    }
+
+ .cont {
+       display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px;
+     
+    }
+
+    .carde {
+        border: 3px solid #09092e; /* azul parecido com o da imagem */
+      border-radius: 25px;
+      overflow: hidden;
+      width: 200px;
+      transition: transform 0.3s ease;
+       box-shadow: 0 0 15px #8ab7df;
+    }
+
+    .carde:hover {
+      transform: scale(1.05);
+    }
+
+    .carde img {
+       width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .botao-container {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.botao-eixo {
+  background-color: #0a0329;
+  color: white;
+  border: 2px solid #120548;
+  padding: 12px 24px;
+  font-size: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px #8ab7df;
+  font-family: 'Gareon';
+}
+
+.botao-eixo:hover {
+  background-color: rgb(8, 8, 100);
+  transform: scale(1.05);
+}
+
+.atividades{
+   background-color: #071827;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+   scroll-behavior: smooth;
+}
+footer{
+  align-items: center;
+  text-align: center;
+  background-color: #15233c;
+}
+h3{
+  font-size: 60px;
+  font-family: 'Great Vibes', cursive;;
+}
+footer img{
+  height: 60px;
+  width: auto;
+  box-shadow: 0 0 15px #8ab7df;
+  border-radius: 5px;
+  margin: 10px;
+}
+.curriculo{
+  align-items: center;
+  text-align: center;
+  background-color: #0e1b31;
+
+}
+.curriculo img{
+    height: 500px;
+  width: auto;
+  box-shadow: 0 0 15px #8ab7df;
+  border-radius: 5px;
+  margin: 10px;
+}

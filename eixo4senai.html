@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eixo 4</title>
+    <link rel="stylesheet" href="eixo1ling.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<style>
+        body {
+      background-color: #0c1a2a;
+      margin: 0;
+      font-family: 'Gareon';
+      color: white;
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 60px;
+      font-weight: bold;
+      margin: 40px 0;
+      font-family: 'Great Vibes';
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 50px auto;
+    }
+
+    /* Card amarelo */
+    .card {
+      background-color: #02013b; /* amarelo */
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Legenda */
+    .legenda {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #ffffff; /* preto para contraste com fundo amarelo */
+      text-align: center;
+    }
+
+    /* Overlay do Lightbox */
+    .overlay {
+      position: fixed;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+    }
+
+    .overlay.ativo {
+      display: flex;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .overlay img.zoomed {
+      transform: scale(1.8);
+      cursor: zoom-out;
+    }
+
+    .fechar, .seta {
+      position: absolute;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fechar {
+      top: 20px;
+      right: 30px;
+    }
+
+    .seta {
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px;
+    }
+
+    .prev { left: 30px; }
+    .next { right: 30px; }
+  </style>
+</head>
+<body>
+  <h1 class="titulo">Atividades Desenvolvidas</h1>
+
+
+  <div class="container">
+    <div class="card"><img src="Captura de tela 2025-11-12 150708.png" alt="Foto 1" class="thumb"><p> Trabalho em grupo sobre Arquitetura do Sucesso.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150719.png" alt="Foto 2" class="thumb"> <p>Produção de uma biblioteca de músicas - AUDIX.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150725.png" alt="Foto 3" class="thumb"><p>Exercício sobre as linguagens PHP e Phyton.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150733.png" alt="Foto 4" class="thumb"><p>Prodção de Calculadora em Phyton.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150741.png" alt="Foto 5" class="thumb"><p>Programação em PHP com nome,idade e altura fictícias.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150746.png" alt="Foto 6" class="thumb"><p>Produção de uma calculadora de IMC em Phyton.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150752.png" alt="Foto 7" class="thumb"><p>Introdução a PHP.</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150800.png" alt="Foto 7" class="thumb"><p>Modelo de Entidade-Relacionamento no Draw.io para o Projeto Saúde Digital</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150808.png" alt="Foto 7" class="thumb"><p>Banco de dados no MySQL para o Projeto Saúde Digital</p></div>
+    <div class="card"><img src="Captura de tela 2025-11-12 150814.png" alt="Foto 7" class="thumb"><p>Programação do Projeto Saúde Digital.</p></div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <span class="fechar" id="fechar">&times;</span>
+    <span class="seta prev" id="prev">&#10094;</span>
+    <img id="imgExpandida" src="" alt="Imagem expandida">
+    <span class="seta next" id="next">&#10095;</span>
+  </div>
+
+  <script>
+    const thumbs = document.querySelectorAll('.thumb');
+    const overlay = document.getElementById('overlay');
+    const imgExpandida = document.getElementById('imgExpandida');
+    const fechar = document.getElementById('fechar');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+
+    let indexAtual = 0;
+
+    // Abrir imagem
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => {
+        indexAtual = index;
+        mostrarImagem();
+        overlay.classList.add('ativo');
+      });
+    });
+
+    // Mostrar imagem
+    function mostrarImagem() {
+      imgExpandida.src = thumbs[indexAtual].src;
+      imgExpandida.classList.remove("zoomed");
+    }
+
+    // Fechar overlay
+    fechar.addEventListener('click', () => {
+      overlay.classList.remove('ativo');
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('ativo');
+      }
+    });
+
+    // Navegar
+    prev.addEventListener('click', () => {
+      indexAtual = (indexAtual - 1 + thumbs.length) % thumbs.length;
+      mostrarImagem();
+    });
+
+    next.addEventListener('click', () => {
+      indexAtual = (indexAtual + 1) % thumbs.length;
+      mostrarImagem();
+    });
+
+    // Teclado
+    document.addEventListener('keydown', (e) => {
+      if (!overlay.classList.contains('ativo')) return;
+      if (e.key === 'Escape') overlay.classList.remove('ativo');
+      if (e.key === 'ArrowLeft') {
+        indexAtual = (indexAtual - 1 + thumbs.length) % thumbs.length;
+        mostrarImagem();
+      }
+      if (e.key === 'ArrowRight') {
+        indexAtual = (indexAtual + 1) % thumbs.length;
+        mostrarImagem();
+      }
+    });
+
+    // Zoom
+    imgExpandida.addEventListener('click', () => {
+      imgExpandida.classList.toggle("zoomed");
+    });
+  </script>
+
+</body>
+</html>

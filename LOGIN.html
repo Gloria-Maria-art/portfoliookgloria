@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <title>LOGIN</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+    
+        body{
+            width: 100%;
+            height: 100%;
+            font-size: 50px;
+            color: #e5e5ff;
+        }
+        form{
+            width: 300px;
+            margin: 200px auto;
+            text-align: center;
+        }
+        input{
+            display: block;
+            margin: 10px auto;
+            width: 250px;
+            height: 40px;
+            background-color: #e5e5ff;
+        }
+    
+        video#bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+    </style>
+    <section class="hero">
+</head>
+</section>
+<body>
+   <video id="bg-video" autoplay muted loop>
+    <source src="img/downloaded-file.mp4" type="video/mp4">
+</video>
+    <form>
+        <h3>LOGIN</h3>
+        <input type="text" placeholder="Login" id="login" autocomplete="off">
+        <input type="password" placeholder="Senha" id="senha" autocomplete="off">
+        <input type="submit" onclick="logar();return false">
+    </form>
+
+    <script>
+        function logar(){
+            var login=document.getElementById("login").value;
+            var senha=document.getElementById("senha").value;
+            if(login =="admin" && senha=="admin"){
+                alert('Sucesso!');
+                location.href="index.html";
+            }else{
+                alert("Usuário ou Senha incorreto");
+            }
+        }
+    </script>
+</body>
+</html>
